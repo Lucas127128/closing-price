@@ -8,11 +8,6 @@ declare global {
     // interface Locals {}
     // interface PageData {}
     // interface PageState {}
-    interface Platform {
-      env: {
-        CAP_JS_D1: D1Database;
-      };
-    }
   }
   interface Locals {
     log: RequestLogger;

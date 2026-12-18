@@ -22,8 +22,6 @@
     "@lucide/svelte": "^1.32.0",
     "@tanstack/svelte-query": "^6.1.38",
     "bcryptjs": "^3.0.3",
-    "cap-widget": "^0.1.57",
-    "capjs-core": "^0.1.2",
     "comptime": "^0.1.0",
     "daisyui": "^5.7.17",
     "evlog": "^2.27.1",

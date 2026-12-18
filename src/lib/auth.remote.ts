@@ -12,18 +12,10 @@ export const logout = command(() => {
 
 export const loginForm = form(
   LoginSchema,
-  async ({ username, password, capToken }) => {
+  async ({ username, password }) => {
     const isLoggedIn = await bcrypt.compare(password, USER_PW_HASH);
     if (!isLoggedIn) return { fail: true, message: 'Invalid credentials' };
-    const { cookies, platform } = getRequestEvent();
-
-    const D1 = platform?.env.CAP_JS_D1;
-    const tokensQuery = D1?.prepare('SELECT token FROM cap_tokens;');
-    if (!tokensQuery) return { fail: true, message: 'Internal error' };
-    const { results } = await tokensQuery.run();
-    const token = results.find((r) => r.token === capToken);
-
-    if (!token) return { fail: true, message: 'Invalid token' };
+    const { cookies } = getRequestEvent();
 
     cookies.set('session-token', SESSION_TOKEN, {
       secure: true,
